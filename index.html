@@ -4008,8 +4008,7 @@ const WAKE_TEX=(()=>{const c=document.createElement('canvas');c.width=128;c.heig
     const spread=.12+v*.88;const arm=Math.exp(-Math.pow((Math.abs(u)-spread*.9)/(.05+v*.1),2));const core=Math.exp(-Math.pow(u/(.08+v*.35),2))*(1-v)*1.2;
     const n=Math.random();const a=clamp((arm*.9+core)*(1-v*.85)*(.55+.45*n),0,1);const i=(y*128+x)*4;im.data[i]=im.data[i+1]=im.data[i+2]=255;im.data[i+3]=a*255}
   g.putImageData(im,0,0);const t=new THREE.CanvasTexture(c);return t})();
-function addWake(g){const L=g.userData.len;const wake=new THREE.Mesh(new THREE.PlaneGeometry(L*.9,L*4).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:WAKE_TEX,transparent:true,opacity:.85,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}));
-  wake.rotation.y=-Math.PI/2;wake.position.set(-L*2.45,.25,0);wake.renderOrder=3;g.add(wake);g.userData.wake=wake}
+function addWake(g){/* wake trails removed */}
 function box2(w,h,d,m,x,y,z){const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y+h/2,z);return b}
 let shipLights;
 function waterAt(x,z,clear){if(inAirport(x,z))return false;for(const [dx,dz] of[[0,0],[clear,0],[-clear,0],[0,clear],[0,-clear]])if(terrainAt(x+dx,z+dz)>-0.3)return false;return true}
