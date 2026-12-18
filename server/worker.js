@@ -84,7 +84,35 @@ export default {
   },
 };
 
+// /stats scans the whole events table ten times, and the home screen asks for it on every load.
+// The result is kept as a one-row snapshot in D1 (stats_cache) and in this isolate's memory, and is
+// recomputed at most once every STATS_TTL seconds. (The Cache API does nothing on workers.dev, so it is not used.)
+const STATS_TTL = 300;
+let statsMem = null; // { at, body }
+
 async function stats(env, json) {
+  const headers = { 'Cache-Control': 'public, max-age=60' };
+  const now = Date.now();
+  if (statsMem && now - statsMem.at < STATS_TTL * 1000) return json(statsMem.body, 200, { ...headers, 'X-Stats-Cache': 'memory' });
+  try {
+    const row = await env.DB.prepare('SELECT at, body FROM stats_cache WHERE id = 1').first();
+    if (row && now - row.at < STATS_TTL * 1000) {
+      statsMem = { at: row.at, body: JSON.parse(row.body) };
+      return json(statsMem.body, 200, { ...headers, 'X-Stats-Cache': 'd1' });
+    }
+  } catch { /* table not created yet: it is made below */ }
+  const body = await statsFromDb(env);
+  statsMem = { at: now, body };
+  try {
+    await env.DB.batch([
+      env.DB.prepare('CREATE TABLE IF NOT EXISTS stats_cache (id INTEGER PRIMARY KEY, at INTEGER NOT NULL, body TEXT NOT NULL)'),
+      env.DB.prepare('INSERT INTO stats_cache (id, at, body) VALUES (1, ?1, ?2) ON CONFLICT(id) DO UPDATE SET at = excluded.at, body = excluded.body').bind(now, JSON.stringify(body)),
+    ]);
+  } catch (e) { console.log('stats_cache write failed', e); }
+  return json(body, 200, { ...headers, 'X-Stats-Cache': 'miss' });
+}
+
+async function statsFromDb(env) {
   const q = (sql, ...a) => env.DB.prepare(sql).bind(...a);
   const since = Date.now() - 30 * 86400e3;
   const [kinds, modes, acs, causes, grades, wx, tod, daily, land, first] = await env.DB.batch([
@@ -106,7 +134,7 @@ async function stats(env, json) {
     grades: grades.results, weather: wx.results, tod: tod.results, daily: daily.results,
     landings: land.results[0],
   };
-  return json(body, 200, { 'Cache-Control': 'public, max-age=60' });
+  return body;
 }
 
 /* ---------------- paid aircraft: Stripe Checkout, licence keys and free codes ----------------

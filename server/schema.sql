@@ -84,3 +84,6 @@ CREATE TABLE IF NOT EXISTS tts_gen (
   ts  INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS tts_gen_who_ts ON tts_gen (who, ts);
+
+-- One-row snapshot of /stats, refreshed at most every 5 minutes by the Worker (see stats() in worker.js).
+CREATE TABLE IF NOT EXISTS stats_cache (id INTEGER PRIMARY KEY, at INTEGER NOT NULL, body TEXT NOT NULL);

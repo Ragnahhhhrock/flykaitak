@@ -1,5 +1,36 @@
 [
  {
+  "slug": "faster-live-stats",
+  "title": "Live stats now load from a five-minute snapshot",
+  "dek": "The home screen totals and the stats page now read one saved snapshot instead of recounting every flight on each visit.",
+  "description": "Fly Kai Tak's live stats now come from a snapshot refreshed every five minutes, so the home screen and stats page do far less work per visit.",
+  "date": "2026-12-18",
+  "tag": "Update",
+  "category": "site",
+  "keywords": [
+   "Fly Kai Tak stats",
+   "live stats",
+   "home screen totals",
+   "performance",
+   "Kai Tak"
+  ],
+  "hero": "stats-top",
+  "hero_alt": "The Fly Kai Tak stats page with five headline tiles: flights started, landing attempts, successful landings, crashes and missed approaches.",
+  "hero_caption": "Same stats page, less work behind it.",
+  "card_kicker": "SITE · UPDATE",
+  "card_title": "Lighter live stats",
+  "card_sub": "Refreshed every five minutes",
+  "card_image": "stats-top",
+  "card_focus": 30,
+  "zh": {
+   "title": "即時數據改用五分鐘快照",
+   "dek": "主頁總數同數據頁而家讀一份存好嘅快照，唔再每次都將所有飛行重新計過。",
+   "description": "Fly Kai Tak 嘅即時數據而家用每五分鐘更新一次嘅快照，主頁同數據頁每次打開都做少好多嘢。",
+   "hero_alt": "Fly Kai Tak 數據頁，有五格主要數字：開始飛行、降落嘗試、成功降落、墜毀同復飛。",
+   "hero_caption": "同一個數據頁，背後做少咗嘢。"
+  }
+ },
+ {
   "slug": "loading-progress-bar",
   "title": "A progress bar while the sim loads",
   "dek": "The loading screen now shows a bar and a percentage, so you can see how far along it is.",

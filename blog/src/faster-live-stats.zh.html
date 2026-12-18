@@ -1,0 +1,26 @@
+<p>主頁嘅即時總數同<a href="/stats/">數據頁</a>，而家用一份每五分鐘更新一次嘅快照，唔再係每次打開都由頭計過。</p>
+
+<div class="readouts" role="list">
+  <div class="readout" role="listitem"><b>5 分鐘</b><span>更新<i>快照最多咁耐重新計一次</i></span></div>
+  <div class="readout" role="listitem"><b>1</b><span>每次讀取<i>讀一行快照，唔使十次全部重計</i></span></div>
+  <div class="readout" role="listitem"><b>0</b><span>模擬器改動<i>飛行、分數同重播都冇郁過</i></span></div>
+</div>
+
+<figure class="wide">
+  <img src="/assets/blog/shots/stats-top.jpg" width="1600" height="900" loading="lazy" alt="Fly Kai Tak 數據頁，有五格主要數字：開始飛行、降落嘗試、成功降落、墜毀同復飛。">
+  <figcaption>數據頁睇落一樣，只係做少咗嘢。</figcaption>
+</figure>
+
+<h2>改咗咩</h2>
+<ul>
+  <li>每次飛行都會加一個匿名事件，數據頁會將全部加埋：按機種、天氣、日夜、墜毀原因同降落評級。即係每次打開主頁，都要將有史以來每一班飛行計十次。</li>
+  <li>伺服器而家將計好嘅總數存做一份快照，直接派出去。快照超過五分鐘，下一次有人睇就會重新計。</li>
+  <li>你見到嘅數字最多遲五分鐘。你自己嗰班機即刻已經計咗，下次更新就會見到。</li>
+</ul>
+
+<figure class="wide">
+  <img src="/assets/blog/shots/home-stats.jpg" width="1600" height="900" loading="lazy" alt="Fly Kai Tak 主頁，機場名下面有一行三個總數：航班、降落同墜毀。">
+  <figcaption>主頁嘅總數都係讀同一份快照。</figcaption>
+</figure>
+
+<p>你唔使做任何嘢。<a href="/">去飛啦</a>。</p>
