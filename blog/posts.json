@@ -1,5 +1,37 @@
 [
  {
+  "slug": "fly-kai-tak-arcade-in-malcade",
+  "title": "Fly Kai Tak Arcade lands in Malcade",
+  "dek": "A short, simple arcade version of the Runway 13 approach, on its own sit-in cabinet in a 3D arcade.",
+  "description": "Play Fly Kai Tak Arcade, a free arcade version of the Runway 13 approach with five landings, a yoke and a throttle, on a cabinet in Malcade.",
+  "date": "2026-12-30",
+  "tag": "New",
+  "category": "flying",
+  "keywords": [
+   "Fly Kai Tak Arcade",
+   "Malcade",
+   "arcade flight game",
+   "Kai Tak",
+   "Runway 13",
+   "browser game"
+  ],
+  "hero": "arcade-turn",
+  "hero_alt": "A 747 banking right, low over the rooftops of Kowloon City, with the Kai Tak runway ahead.",
+  "hero_caption": "The last turn, with Runway 13 ahead.",
+  "card_kicker": "NEW · ARCADE",
+  "card_title": "Fly Kai Tak Arcade",
+  "card_sub": "Five landings on a cabinet in Malcade",
+  "card_image": "arcade-turn",
+  "card_focus": 50,
+  "zh": {
+   "title": "Fly Kai Tak Arcade 登陸 Malcade",
+   "dek": "13 號跑道進場嘅簡單街機版，喺 3D 機舖入面有自己嘅坐入式機台。",
+   "description": "免費玩 Fly Kai Tak Arcade：13 號跑道進場嘅街機版，五次降落，只用操縱盤同油門，就喺 Malcade 嘅機台上面。",
+   "hero_alt": "一架 747 向右傾側，低飛過九龍城天台，前面就係啟德跑道。",
+   "hero_caption": "最後一個轉彎，前面就係 13 號跑道。"
+  }
+ },
+ {
   "slug": "faster-live-stats",
   "title": "Live stats now load from a five-minute snapshot",
   "dek": "The home screen totals and the stats page now read one saved snapshot instead of recounting every flight on each visit.",
